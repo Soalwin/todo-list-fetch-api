@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>random quote</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div>
+        <div class="container text-center">
+            <h1 class="container mb-3">Random Quote</h1>
+            <button onclick="todo()" id="quote" class="btn btn-success">generate</button>
+            <div id="result" class="my-5">
+               
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    todo = ()=>{fetch("https://dummyjson.com/todos",{
+        method:"GET"
+    }).then(response=>{
+        response.json().then(output=>{
+            const alltodos = output.todos
+            console.log(alltodos);
+            const randomIndex = Math.floor(Math.random()*alltodos.length)
+            console.log(randomIndex);
+            const displayTodos = alltodos[randomIndex]
+            console.log(displayTodos);
+             result.innerHTML = ` <div class="border rounded p-5">
+                     <h1 >to do of the day</h1>
+                     <p>${displayTodos.todo}</p>
+                     <p class="float-right">By, ${displayTodos.userId}</p>
+                 </div>`
+            
+        })
+    })
+        
+}
+          
+</script>
+</html>
